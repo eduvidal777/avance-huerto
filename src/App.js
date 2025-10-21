@@ -12,34 +12,74 @@ import InformacionCuidados from "./components/informacionCuidados";
 import 'bootstrap/dist/css/bootstrap.min.css';
 
 
+
+
 function App() {
   const [paginaActual, setPaginaActual] = useState("menu");
 
-  function renderContenido() {
+  // 🛒 Estado global del carrito
+  const [carrito, setCarrito] = useState([]);
+
+  // 👉 Función para agregar producto al carrito
+  const agregarAlCarrito = (producto) => {
+    setCarrito((prev) => {
+      const existente = prev.find((p) => p.id === producto.id);
+      if (existente) {
+        // si ya está, aumenta cantidad
+        return prev.map((p) =>
+          p.id === producto.id ? { ...p, cantidad: p.cantidad + 1 } : p
+        );
+      }
+      // si no existe, se agrega nuevo con cantidad = 1
+      return [...prev, { ...producto, cantidad: 1 }];
+    });
+  };
+
+  // 👉 Función para eliminar producto
+  const eliminarDelCarrito = (id) => {
+    setCarrito(carrito.filter((p) => p.id !== id));
+  };
+
+  // 👉 Renderizado de vistas
+  const renderContenido = () => {
     switch (paginaActual) {
       case "menu":
         return <Menu />;
       case "stock":
-        return <Stock />;
+        return <Stock agregarAlCarrito={agregarAlCarrito} />;
       case "carrito":
-        return <Carrito />;
-      case "noticias":
-        return <Noticias />;
-      case "productos":
-        return <Productos />;
+        return (
+          <Carrito
+            carrito={carrito}
+            setCarrito={setCarrito}
+            eliminarDelCarrito={eliminarDelCarrito}
+          />
+        );
       case "registro":
         return <Registro />;
+
+      case "productos":
+        return <Productos />;   // 👈 Aquí agregas tu nuevo componente
+
       case "informacion":
         return <InformacionCuidados />;
-      default:
+        
+        
+      case "noticias":
+      return <Noticias />;    // 👈 Y este también
+      
+     
+        
+    default:
+      
         return <Menu />;
+        
     }
-  }
+  };
 
   return (
     <div className="layout">
-      {/* Aquí se pasa la función setPaginaActual al Sidebar */}
-      <Sidebar setPaginaActual={setPaginaActual} />
+      <Sidebar setPaginaActual={setPaginaActual} paginaActual={paginaActual} />
       <main className="contenido-principal">{renderContenido()}</main>
     </div>
   );
