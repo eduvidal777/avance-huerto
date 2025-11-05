@@ -1,57 +1,39 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 
 function Carrusel() {
+  // Rutas a tus imágenes (ubicadas en public/img)
+  const imagenes = [
+    "/img/banner1.jpg",
+    "/img/banner2.jpg",
+    "/img/banner3.jpg",
+  ];
+
+  const [indiceActual, setIndiceActual] = useState(0);
+
+  // Cambia de imagen automáticamente cada 4 segundos
+  useEffect(() => {
+    const intervalo = setInterval(() => {
+      setIndiceActual((prev) => (prev + 1) % imagenes.length);
+    }, 4000);
+    return () => clearInterval(intervalo);
+  }, [imagenes.length]);
+
   return (
-    <div
-      id="carouselHuerto"
-      className="carousel slide"
-      data-bs-ride="carousel"
-      data-bs-interval="2000"  // ⏱️ Cambia cada 3 segundos
-    >
-      <div className="carousel-inner">
-        <div className="carousel-item active">
-          <img
-            src="/IMG/imagen1.jpg"
-            className="d-block w-100"
-            alt="Huerto 1"
-          />
-        </div>
-        <div className="carousel-item">
-          <img
-            src="/IMG/imagen2.png"
-            className="d-block w-100"
-            alt="Huerto 2"
-          />
-        </div>
-        <div className="carousel-item">
-          <img
-            src="/IMG/imagen3.jpg"
-            className="d-block w-100"
-            alt="Huerto 3"
-          />
-        </div>
+    <div className="carousel">
+      <img
+        src={imagenes[indiceActual]}
+        alt={`Banner ${indiceActual + 1}`}
+        className="carousel-img"
+      />
+      <div className="indicadores">
+        {imagenes.map((_, i) => (
+          <span
+            key={i}
+            className={`indicador ${i === indiceActual ? "activo" : ""}`}
+            onClick={() => setIndiceActual(i)}
+          ></span>
+        ))}
       </div>
-
-      {/* Botones de navegación */}
-      <button
-        className="carousel-control-prev"
-        type="button"
-        data-bs-target="#carouselHuerto"
-        data-bs-slide="prev"
-      >
-        <span className="carousel-control-prev-icon" aria-hidden="true"></span>
-        <span className="visually-hidden">Anterior</span>
-      </button>
-
-      <button
-        className="carousel-control-next"
-        type="button"
-        data-bs-target="#carouselHuerto"
-        data-bs-slide="next"
-      >
-        <span className="carousel-control-next-icon" aria-hidden="true"></span>
-        <span className="visually-hidden">Siguiente</span>
-      </button>
     </div>
   );
 }

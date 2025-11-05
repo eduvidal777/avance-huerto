@@ -1,23 +1,33 @@
 import React from "react";
+import "../css/sidebar.css";
 
-function Sidebar({ setPaginaActual }) {
+function Sidebar({ setPaginaActual, paginaActual }) {
+  const paginas = [
+    { id: "menu", nombre: "Inicio" },
+    { id: "stock", nombre: "Stock" },
+    { id: "carrito", nombre: "Carrito" },
+    { id: "productos", nombre: "Productos" },
+    { id: "informacion", nombre: "Cuidados" },
+    { id: "noticias", nombre: "Noticias" },
+    { id: "registro", nombre: "Registro" },
+  ];
+
   return (
-    <aside className="sidebar">
-      <h2>🌿 Huerto Online</h2>
-      <nav>
-        <ul>
-          <li onClick={() => setPaginaActual("menu")}>inicio</li>
-          <li onClick={() => setPaginaActual("stock")}>stock y Precios</li>
-          <li onClick={() => setPaginaActual("informacion")}>
-            Información y Cuidados
+    <div className="sidebar" data-testid="sidebar">
+      <h2>Huerto Online</h2>
+      <ul>
+        {paginas.map((p) => (
+          <li
+            key={p.id}
+            className={paginaActual === p.id ? "activo" : ""}
+            onClick={() => setPaginaActual(p.id)}
+            data-testid={`item-${p.id}`}
+          >
+            {p.nombre}
           </li>
-          <li onClick={() => setPaginaActual("noticias")}>noticias</li>
-          <li onClick={() => setPaginaActual("productos")}>productos</li>
-          <li onClick={() => setPaginaActual("registro")}>registro</li>
-          <li onClick={() => setPaginaActual("carrito")}>carrito</li>
-        </ul>
-      </nav>
-    </aside>
+        ))}
+      </ul>
+    </div>
   );
 }
 

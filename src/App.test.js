@@ -45,3 +45,9 @@ function App() {
 }
 
 export default App;
+
+// Archivo de test vacío para App.js
+test("dummy test", () => {
+  expect(true).toBe(true);
+});
+

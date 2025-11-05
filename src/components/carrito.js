@@ -1,65 +1,40 @@
 import React from "react";
+import "../css/carrito.css";
 
 function Carrito({ carrito, setCarrito, eliminarDelCarrito }) {
-  // 👉 Aumentar cantidad
   const aumentar = (id) => {
-    setCarrito(
-      carrito.map((item) =>
-        item.id === id ? { ...item, cantidad: item.cantidad + 1 } : item
-      )
-    );
+    setCarrito(carrito.map((i) => (i.id === id ? { ...i, cantidad: i.cantidad + 1 } : i)));
   };
-
-  // 👉 Disminuir cantidad
   const disminuir = (id) => {
     setCarrito(
       carrito
-        .map((item) =>
-          item.id === id && item.cantidad > 1
-            ? { ...item, cantidad: item.cantidad - 1 }
-            : item
+        .map((i) =>
+          i.id === id && i.cantidad > 1 ? { ...i, cantidad: i.cantidad - 1 } : i
         )
-        .filter((item) => item.cantidad > 0)
+        .filter((i) => i.cantidad > 0)
     );
   };
-
-  // 👉 Calcular total
-  const total = carrito.reduce(
-    (acc, item) => acc + item.precio * item.cantidad,
-    0
-  );
+  const total = carrito.reduce((acc, i) => acc + i.precio * i.cantidad, 0);
 
   return (
     <section className="carrito-seccion">
       <h1>🛒 Tu Carrito</h1>
-
-      {/* Si está vacío */}
       {carrito.length === 0 ? (
-        <p className="carrito-vacio">Tu carrito está vacío 🌱</p>
+        <p data-testid="carrito-vacio">Tu carrito está vacío 🌱</p>
       ) : (
-        <div className="carrito-lista">
+        <div>
           {carrito.map((item) => (
-            <div key={item.id} className="carrito-item">
-              <div className="carrito-detalles">
-                <h3>{item.nombre}</h3>
-                <p>💰 Precio: ${item.precio}</p>
-                <p>📦 Cantidad: {item.cantidad}</p>
-                <p>Subtotal: ${item.precio * item.cantidad}</p>
-              </div>
-
-              <div className="carrito-botones">
-                <button onClick={() => aumentar(item.id)}>+</button>
-                <button onClick={() => disminuir(item.id)}>-</button>
-                <button onClick={() => eliminarDelCarrito(item.id)}>🗑️</button>
-              </div>
+            <div key={item.id} data-testid={`item-${item.id}`}>
+              <p>{item.nombre}</p>
+              <button data-testid={`btn-mas-${item.id}`} onClick={() => aumentar(item.id)}>+</button>
+              <button data-testid={`btn-menos-${item.id}`} onClick={() => disminuir(item.id)}>-</button>
+              <button data-testid={`btn-borrar-${item.id}`} onClick={() => eliminarDelCarrito(item.id)}>🗑️</button>
             </div>
           ))}
+          <h2 data-testid="total">Total: ${total}</h2>
         </div>
       )}
-
-      <h2 className="carrito-total">Total: ${total}</h2>
     </section>
   );
 }
-
 export default Carrito;
